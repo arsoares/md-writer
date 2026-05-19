@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__f2175853-2788-4762-baa6-e6725e9f0dbb__get_design_context",
+      "mcp__f2175853-2788-4762-baa6-e6725e9f0dbb__get_screenshot",
+      "Bash(./gradlew assembleDebug)",
+      "Bash(./gradlew compileDebugKotlin)",
+      "Bash(./gradlew :app:compileDebugKotlin)"
+    ]
+  }
+}

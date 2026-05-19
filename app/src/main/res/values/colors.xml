@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="md_primary">#6750A4</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_surface">#FEF7FF</color>
+    <color name="md_on_surface">#1D1B20</color>
+    <color name="md_on_surface_variant">#49454F</color>
+    <color name="md_secondary_container">#E8DEF8</color>
+    <color name="md_on_secondary_container">#4A4459</color>
+    <color name="md_inverse_on_surface">#F5EFF7</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
