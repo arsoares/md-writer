@@ -56,6 +56,10 @@ class SecondFragment : Fragment() {
             findNavController().navigateUp()
         }
 
+        // Pin to Roboto Mono (system monospace on API 21+); this ensures StyleSpans for
+        // bold/italic also resolve to the Roboto Mono Bold/Italic variants.
+        binding.editor.typeface = android.graphics.Typeface.MONOSPACE
+
         binding.editor.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
