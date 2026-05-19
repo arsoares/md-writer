@@ -51,7 +51,7 @@ class LocalDocumentRepository(private val context: Context) : DocumentRepository
 
             while (cursor.moveToNext()) {
                 val rawId = cursor.getLong(idCol)
-                val name = cursor.getString(nameCol).removeSuffix(".txt")
+                val name = stripMarkdownSyntax(cursor.getString(nameCol).removeSuffix(".txt"))
                 val lastModified = cursor.getLong(dateCol) * 1000L
 
                 val uri = ContentUris.withAppendedId(COLLECTION, rawId)
@@ -65,6 +65,7 @@ class LocalDocumentRepository(private val context: Context) : DocumentRepository
                         val titleIndex = lines.indexOfFirst { it.isNotBlank() }
                         lines.drop(titleIndex + 1)
                             .filter { it.isNotBlank() }
+                            .map { stripMarkdownSyntax(it) }
                             .joinToString(" ")
                             .take(150)
                     } ?: ""
@@ -163,4 +164,18 @@ class LocalDocumentRepository(private val context: Context) : DocumentRepository
             .trim()
             .take(MAX_FILENAME_CHARS)
             .ifBlank { "Untitled" }
+
+    /**
+     * Strips Markdown syntax markers from a single line so the library shows
+     * clean text. Operates on one line at a time (no newlines in input).
+     *
+     * Stripping order matters: heading/list prefixes first, then inline marks.
+     */
+    private fun stripMarkdownSyntax(line: String): String =
+        line
+            .replace(Regex("^#{1,3} "), "")                         // # / ## / ###
+            .replace(Regex("^- "), "")                               // unordered list bullet
+            .replace(Regex("^\\d+\\. "), "")                        // ordered list "N. "
+            .replace(Regex("""\*\*([^*]+)\*\*"""), "$1")            // **bold**
+            .replace(Regex("""(?<!\*)\*(?!\*)([^*]+)\*(?!\*)"""), "$1") // *italic*
 }
