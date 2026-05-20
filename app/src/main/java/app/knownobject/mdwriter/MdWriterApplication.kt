@@ -12,4 +12,8 @@ class MdWriterApplication : Application() {
     val documentRepository: DocumentRepository by lazy {
         LocalDocumentRepository(this)
     }
+
+    val appPreferences: AppPreferences by lazy {
+        AppPreferences(this)
+    }
 }

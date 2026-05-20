@@ -7,11 +7,15 @@
     android:background="@color/md_surface"
     tools:context=".SecondFragment">
 
+    <!--
+        Visibility is controlled at runtime by AppPreferences.showEditorToolbar.
+        GONE collapses the toolbar to 0-height so the editor fills from the top.
+    -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:title="@string/untitled_document"
+        android:visibility="gone"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,11 +26,10 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:gravity="top|start"
-        android:hint="@string/document_hint"
         android:padding="16dp"
-        android:textSize="16sp"
+        android:textSize="18sp"
+        android:lineSpacingMultiplier="1.05"
         android:textColor="@color/md_on_surface"
-        android:textColorHint="@color/md_on_surface_variant"
         android:background="@null"
         android:fontFamily="monospace"
         android:inputType="textMultiLine|textCapSentences"
