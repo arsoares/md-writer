@@ -9,4 +9,14 @@
     <string name="tab_search">Search</string>
     <string name="document_hint">Start writing…</string>
     <string name="untitled_document">Untitled Document</string>
+
+    <!-- Settings sheet -->
+    <string name="settings">Settings</string>
+    <string name="settings_section_theme">Theme</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="theme_md_writer">MD Writer</string>
+    <string name="theme_system_colors">System Colors</string>
+    <string name="appearance_follow_system">Follow System</string>
+    <string name="appearance_always_light">Always Light</string>
+    <string name="appearance_always_dark">Always Dark</string>
 </resources>

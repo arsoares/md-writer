@@ -65,6 +65,16 @@ class FirstFragment : Fragment() {
         binding.swipeRefresh.setOnRefreshListener { syncDocuments() }
 
         binding.fabNewDocument.setOnClickListener { openDocument(id = "") }
+
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.action_settings -> {
+                    SettingsBottomSheet().show(parentFragmentManager, SettingsBottomSheet.TAG)
+                    true
+                }
+                else -> false
+            }
+        }
     }
 
     override fun onResume() {
