@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/md_surface"
+    android:background="?attr/colorSurface"
     tools:context=".SecondFragment">
 
     <!--
@@ -29,7 +29,7 @@
         android:padding="16dp"
         android:textSize="18sp"
         android:lineSpacingMultiplier="1.05"
-        android:textColor="@color/md_on_surface"
+        android:textColor="?attr/colorOnSurface"
         android:background="@null"
         android:fontFamily="monospace"
         android:inputType="textMultiLine|textCapSentences"
