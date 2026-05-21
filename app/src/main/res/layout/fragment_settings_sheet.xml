@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="24dp">
+
+    <!-- Drag handle -->
+    <View
+        android:layout_width="32dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="4dp"
+        android:alpha="0.4"
+        android:background="@drawable/bg_drag_handle" />
+
+    <!-- Sheet title -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="4dp"
+        android:text="@string/settings"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="?attr/colorOnSurface" />
+
+    <!-- ── Theme ─────────────────────────────────────────────────── -->
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="4dp"
+        android:text="@string/settings_section_theme"
+        android:textAllCaps="true"
+        android:letterSpacing="0.08"
+        android:textSize="11sp"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <RadioGroup
+        android:id="@+id/theme_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_md_writer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="24dp"
+            android:paddingVertical="4dp"
+            android:text="@string/theme_md_writer"
+            android:textSize="16sp"
+            android:textColor="?attr/colorOnSurface" />
+
+        <RadioButton
+            android:id="@+id/radio_system_colors"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="24dp"
+            android:paddingVertical="4dp"
+            android:text="@string/theme_system_colors"
+            android:textSize="16sp"
+            android:textColor="?attr/colorOnSurface" />
+
+    </RadioGroup>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="8dp"
+        android:alpha="0.12"
+        android:background="?attr/colorOnSurface" />
+
+    <!-- ── Appearance ─────────────────────────────────────────────── -->
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="4dp"
+        android:text="@string/settings_section_appearance"
+        android:textAllCaps="true"
+        android:letterSpacing="0.08"
+        android:textSize="11sp"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <RadioGroup
+        android:id="@+id/appearance_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_follow_system"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="24dp"
+            android:paddingVertical="4dp"
+            android:text="@string/appearance_follow_system"
+            android:textSize="16sp"
+            android:textColor="?attr/colorOnSurface" />
+
+        <RadioButton
+            android:id="@+id/radio_always_light"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="24dp"
+            android:paddingVertical="4dp"
+            android:text="@string/appearance_always_light"
+            android:textSize="16sp"
+            android:textColor="?attr/colorOnSurface" />
+
+        <RadioButton
+            android:id="@+id/radio_always_dark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="24dp"
+            android:paddingVertical="4dp"
+            android:text="@string/appearance_always_dark"
+            android:textSize="16sp"
+            android:textColor="?attr/colorOnSurface" />
+
+    </RadioGroup>
+
+</LinearLayout>

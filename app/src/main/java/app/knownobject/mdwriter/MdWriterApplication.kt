@@ -1,6 +1,7 @@
 package app.knownobject.mdwriter
 
 import android.app.Application
+import androidx.appcompat.app.AppCompatDelegate
 
 class MdWriterApplication : Application() {
 
@@ -15,5 +16,17 @@ class MdWriterApplication : Application() {
 
     val appPreferences: AppPreferences by lazy {
         AppPreferences(this)
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        // Restore saved night-mode before any Activity inflates its theme.
+        AppCompatDelegate.setDefaultNightMode(
+            when (appPreferences.nightMode) {
+                AppNightMode.FOLLOW_SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                AppNightMode.ALWAYS_LIGHT  -> AppCompatDelegate.MODE_NIGHT_NO
+                AppNightMode.ALWAYS_DARK   -> AppCompatDelegate.MODE_NIGHT_YES
+            }
+        )
     }
 }
