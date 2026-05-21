@@ -69,7 +69,14 @@ class FirstFragment : Fragment() {
         binding.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.action_settings -> {
-                    SettingsBottomSheet().show(parentFragmentManager, SettingsBottomSheet.TAG)
+                    // Guard against duplicate: after activity.recreate() the sheet is restored in
+                    // the fragment manager with the same tag. Calling show() again while the tag
+                    // is registered silently fails, so only show if not already present.
+                    val existing = parentFragmentManager
+                        .findFragmentByTag(SettingsBottomSheet.TAG) as? SettingsBottomSheet
+                    if (existing == null || !existing.isAdded) {
+                        SettingsBottomSheet().show(parentFragmentManager, SettingsBottomSheet.TAG)
+                    }
                     true
                 }
                 else -> false

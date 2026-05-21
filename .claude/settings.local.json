@@ -7,17 +7,9 @@
       "Bash(./gradlew compileDebugKotlin)",
       "Bash(./gradlew :app:compileDebugKotlin)",
       "Bash(xargs ls -la)",
-      "Bash(find ~/.android -name \"font_certs.xml\" 2>/dev/null | head -5; find ~/Library/Android -name \"font_certs.xml\" 2>/dev/null | head -5; find ~/.gradle -name \"font_certs.xml\" 2>/dev/null | head -3)",
-      "Bash(find ~/Developer -name \"font_certs.xml\" 2>/dev/null | head -5; find ~/Developer -name \"roboto_mono.xml\" 2>/dev/null | head -5)",
-      "Bash(find /Applications -name \"*.jar\" -path \"*/templates/*\" 2>/dev/null | head -5; ls /Applications/ | grep -i android)",
-      "Bash(xargs -I{} sh -c 'jar tf \"{}\" 2>/dev/null | grep -l \"font_certs\" && echo \"{}\"')",
-      "Bash(git add *)",
-      "Bash(git commit -m ' *)",
-      "Bash(git push *)",
-      "Bash(brew install *)",
-      "Bash(export PATH=\"/opt/homebrew/bin:$PATH\")",
-      "Bash(gh pr create --title 'Markdown syntax-highlighted editor with Roboto Mono font' --body ' *)",
-      "Bash(gh auth *)"
+      "Bash(git fetch *)",
+      "Bash(git stash *)",
+      "Bash(git pull *)"
     ]
   }
 }
