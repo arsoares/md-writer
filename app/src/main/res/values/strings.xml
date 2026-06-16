@@ -19,4 +19,11 @@
     <string name="appearance_follow_system">Follow System</string>
     <string name="appearance_always_light">Always Light</string>
     <string name="appearance_always_dark">Always Dark</string>
+
+    <!-- Storage section -->
+    <string name="settings_section_storage">Storage</string>
+    <string name="storage_local">Local Storage</string>
+    <string name="storage_google_drive">Google Drive</string>
+    <string name="drive_folder_none">No folder selected</string>
+    <string name="drive_folder_change">Change</string>
 </resources>

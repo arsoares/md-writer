@@ -1,13 +1,18 @@
 package app.knownobject.mdwriter
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.documentfile.provider.DocumentFile
 import app.knownobject.mdwriter.databinding.FragmentSettingsSheetBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
@@ -18,6 +23,27 @@ class SettingsBottomSheet : BottomSheetDialogFragment() {
 
     private val prefs: AppPreferences
         get() = (requireActivity().application as MdWriterApplication).appPreferences
+
+    // ── SAF folder picker ────────────────────────────────────────────────────
+    private val folderPicker = registerForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            requireContext().contentResolver.takePersistableUriPermission(
+                uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            )
+            prefs.driveUri = uri.toString()
+            prefs.storageLocation = StorageLocation.GOOGLE_DRIVE
+        } else {
+            // User cancelled — revert to local if no folder was previously saved
+            if (prefs.driveUri == null) {
+                prefs.storageLocation = StorageLocation.LOCAL
+                binding.storageGroup.check(R.id.radio_local_storage)
+            }
+        }
+        updateDriveFolderRow()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -30,8 +56,7 @@ class SettingsBottomSheet : BottomSheetDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // ── Set initial selection ────────────────────────────────────────────
-        // Check BEFORE attaching listeners so programmatic check() doesn't fire them.
+        // ── Set initial selections BEFORE attaching listeners ────────────────
 
         binding.themeGroup.check(
             when (prefs.theme) {
@@ -48,6 +73,15 @@ class SettingsBottomSheet : BottomSheetDialogFragment() {
             }
         )
 
+        binding.storageGroup.check(
+            when (prefs.storageLocation) {
+                StorageLocation.LOCAL        -> R.id.radio_local_storage
+                StorageLocation.GOOGLE_DRIVE -> R.id.radio_google_drive
+            }
+        )
+
+        updateDriveFolderRow()
+
         // ── Theme listener ───────────────────────────────────────────────────
         binding.themeGroup.setOnCheckedChangeListener { _, checkedId ->
             val newTheme = when (checkedId) {
@@ -57,7 +91,7 @@ class SettingsBottomSheet : BottomSheetDialogFragment() {
             }
             if (newTheme == prefs.theme) return@setOnCheckedChangeListener
             prefs.theme = newTheme
-            // Recreate so MainActivity.onCreate() re-evaluates whether to apply DynamicColors.
+            // Recreate so MainActivity.onCreate() re-evaluates DynamicColors.
             // The fragment manager restores the sheet automatically after recreate().
             requireActivity().recreate()
         }
@@ -72,7 +106,6 @@ class SettingsBottomSheet : BottomSheetDialogFragment() {
             }
             if (newMode == prefs.nightMode) return@setOnCheckedChangeListener
             prefs.nightMode = newMode
-            // AppCompatDelegate handles the activity recreation automatically.
             AppCompatDelegate.setDefaultNightMode(
                 when (newMode) {
                     AppNightMode.FOLLOW_SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
@@ -82,10 +115,41 @@ class SettingsBottomSheet : BottomSheetDialogFragment() {
             )
         }
 
+        // ── Storage listener ─────────────────────────────────────────────────
+        binding.storageGroup.setOnCheckedChangeListener { _, checkedId ->
+            when (checkedId) {
+                R.id.radio_local_storage -> {
+                    if (prefs.storageLocation == StorageLocation.LOCAL) return@setOnCheckedChangeListener
+                    prefs.storageLocation = StorageLocation.LOCAL
+                    updateDriveFolderRow()
+                }
+                R.id.radio_google_drive -> {
+                    // Launch picker immediately; listener saves prefs on result
+                    folderPicker.launch(null)
+                }
+            }
+        }
+
+        binding.btnChangeFolder.setOnClickListener { folderPicker.launch(null) }
+
         // Pad the sheet content above the navigation bar.
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             v.updatePadding(bottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom)
             insets
+        }
+    }
+
+    private fun updateDriveFolderRow() {
+        val isDrive = prefs.storageLocation == StorageLocation.GOOGLE_DRIVE
+        binding.driveFolderRow.isVisible = isDrive
+        if (!isDrive) return
+
+        val uriStr = prefs.driveUri
+        binding.driveFolderLabel.text = if (uriStr != null) {
+            val name = DocumentFile.fromTreeUri(requireContext(), Uri.parse(uriStr))?.name
+            name ?: getString(R.string.drive_folder_none)
+        } else {
+            getString(R.string.drive_folder_none)
         }
     }
 
